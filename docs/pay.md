@@ -44,6 +44,10 @@ open http://localhost:8787/pay-demo
 应用内同一套能力还有正式入口：左侧导航「账务」分组下的**收款**页（`frontend/src/components/PayPage.tsx`），
 与 `/pay-demo` 共用同一组 `/api/pay/*` 接口，功能一致——商品与档位、订单状态、离线授权、核销、回调审计。
 
+<p align="center">
+  <img src="screenshots-pay/pay-center.png" width="100%" alt="应用内收款页：可售商品与档位、当前订单、权益余量、回调审计" />
+</p>
+
 ## 三、接真实商户
 
 在支付宝开放平台开通「电脑网站支付」，拿到应用私钥与支付宝公钥，然后：

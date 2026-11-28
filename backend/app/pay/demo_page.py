@@ -134,6 +134,22 @@ function grantLabel(plan) {
   return "长期使用";
 }
 
+// 后端枚举是给程序和测试看的（one_time / paid / ai_bookkeeping），
+// 演示页是给人看的，这里只做显示层映射，不改变任何接口语义。
+function modeLabel(mode) {
+  return ({ one_time: "一次性买断", times: "次数包", points: "积分包" })[mode] || mode;
+}
+function statusLabel(status) {
+  return ({ pending: "待支付", paid: "已支付", closed: "已关闭", refunded: "已退款" })[status] || status;
+}
+function grantTypeLabel(grantType) {
+  return ({ times: "次数包", points: "积分包", days: "按天授权", forever: "长期授权" })[grantType] || grantType;
+}
+function productName(code) {
+  const p = (state.products || []).find((x) => x.code === code);
+  return (p && p.name) || code;
+}
+
 function renderProvider() {
   const c = state.config || {};
   const el = $("provider");
@@ -149,7 +165,7 @@ function renderProducts() {
     <div class="product">
       <div class="prow"><div><div class="pname">${p.name}</div>
         <div class="pmode">${p.note || ""}</div></div>
-        <div class="pmode">${p.mode}</div></div>
+        <div class="pmode">${modeLabel(p.mode)}</div></div>
       <div class="plans">
         ${(p.plans || []).map((plan) => `
           <div class="plan">
@@ -174,7 +190,7 @@ function renderOrder() {
       <dt>订单号</dt><dd>${o.out_trade_no}</dd>
       <dt>商品</dt><dd>${o.subject}</dd>
       <dt>金额</dt><dd>${money(o.amount_cents)}</dd>
-      <dt>状态</dt><dd><span class="pill ${o.status}">${o.status}</span></dd>
+      <dt>状态</dt><dd><span class="pill ${o.status}">${statusLabel(o.status)}</span></dd>
     </dl>
     <div class="row" style="margin-top:12px">
       ${canMock ? '<button class="primary" onclick="mockPay()">模拟支付成功</button>' : ""}
@@ -190,9 +206,9 @@ function renderEntitlements() {
   if (!items.length) { box.innerHTML = '<div class="empty">暂无权益</div>'; return; }
   box.innerHTML = items.map((e) => `
     <div class="plan" style="margin-bottom:8px">
-      <div><div>${e.product_code}</div>
-        <div class="pmeta">${e.grant_type} · ${e.expires_at ? ("到期 " + e.expires_at.replace("T", " ")) : "无到期时间"}</div></div>
-      <div class="price">${e.grant_type === "times" || e.grant_type === "points" ? (e.remaining + " / " + e.total) : e.status}</div>
+      <div><div>${productName(e.product_code)}</div>
+        <div class="pmeta">${grantTypeLabel(e.grant_type)} · ${e.expires_at ? ("到期 " + e.expires_at.replace("T", " ")) : "无到期时间"}</div></div>
+      <div class="price">${e.grant_type === "times" || e.grant_type === "points" ? (e.remaining + " / " + e.total) : statusLabel(e.status)}</div>
     </div>`).join("");
 }
 

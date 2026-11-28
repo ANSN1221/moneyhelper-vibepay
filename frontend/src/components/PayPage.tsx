@@ -195,6 +195,26 @@ export function PayPage() {
     return t("pay.providerNone");
   };
 
+  // 商品/状态/权益这三处原来直接吐后端枚举（one_time、paid、ai_bookkeeping），
+  // 用户看到的应是"一次性买断""已支付""AI 记账次数包"。code 仍作为兜底。
+  const modeLabel = (mode: string) => {
+    if (mode === "one_time") return t("pay.modeOnce");
+    if (mode === "times") return t("pay.modeTimes");
+    if (mode === "points") return t("pay.modePoints");
+    return mode;
+  };
+
+  const statusLabel = (status: string) => {
+    if (status === "pending") return t("pay.statusPending");
+    if (status === "paid") return t("pay.statusPaid");
+    if (status === "closed") return t("pay.statusClosed");
+    if (status === "refunded") return t("pay.statusRefunded");
+    return status;
+  };
+
+  const productName = (code: string) =>
+    data?.products.find((p) => p.code === code)?.name ?? code;
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -247,7 +267,7 @@ export function PayPage() {
                 <div key={p.code}>
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="text-[13px] font-medium">{p.name}</div>
-                    <div className="text-[11px] text-muted-foreground">{p.mode}</div>
+                    <div className="text-[11px] text-muted-foreground">{modeLabel(p.mode)}</div>
                   </div>
                   {p.note ? (
                     <div className="text-[11.5px] text-muted-foreground">{p.note}</div>
@@ -309,12 +329,13 @@ export function PayPage() {
                 <span className="text-muted-foreground">{t("pay.status")}</span>
                 <span>
                   <span
+                    title={order.status}
                     className={cn(
                       "inline-block rounded-full border px-2 py-[1px] text-[11px]",
                       STATUS_STYLE[order.status] ?? STATUS_STYLE.closed,
                     )}
                   >
-                    {order.status}
+                    {statusLabel(order.status)}
                   </span>
                 </span>
               </div>
@@ -366,7 +387,7 @@ export function PayPage() {
                     className="flex items-center justify-between rounded-lg border border-border/70 px-3 py-2 text-[12px]"
                   >
                     <div>
-                      <div>{e.product_code}</div>
+                      <div>{productName(e.product_code)}</div>
                       <div className="text-[11px] text-muted-foreground">
                         {e.expires_at
                           ? t("pay.expiresAt", { at: e.expires_at.slice(0, 10) })
