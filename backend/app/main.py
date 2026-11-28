@@ -52,6 +52,7 @@ from .routes import (
     members_router,
     org_router,
     paper_router,
+    pay_router,
     plan_router,
     procurement_router,
     projects_router,
@@ -133,6 +134,7 @@ app.include_router(studio_router)
 app.include_router(evaluation_router)
 app.include_router(import_router)
 app.include_router(paper_router)
+app.include_router(pay_router)
 app.include_router(provenance_router)
 app.include_router(remote_router)
 app.include_router(members_router)

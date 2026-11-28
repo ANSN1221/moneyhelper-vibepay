@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from .schema_enterprise import SCHEMA_ENTERPRISE  # noqa: F401
 from .schema_invest import SCHEMA_INVEST  # noqa: F401
+from .schema_pay import SQL as SCHEMA_PAY  # noqa: F401 — 收款域 DDL
 from .schema_personal import SCHEMA_PERSONAL  # noqa: F401
 from .schema_remote import SCHEMA_REMOTE  # noqa: F401
 
-SCHEMA = SCHEMA_PERSONAL + SCHEMA_INVEST + SCHEMA_ENTERPRISE + SCHEMA_REMOTE
+SCHEMA = (
+    SCHEMA_PERSONAL + SCHEMA_INVEST + SCHEMA_ENTERPRISE + SCHEMA_REMOTE + SCHEMA_PAY
+)

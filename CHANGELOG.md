@@ -2,6 +2,23 @@
 
 项目版本号与发布历史。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，版本语义遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [4.28.0] - 2026-11-28（Vibe Pay 收款接入）
+
+### 新增
+
+- 收款模块 `backend/app/pay/`：商品与档位（次数包 / 积分包 / 时长包 / 买断）、下单、异步通知验签、权益发放与核销。
+- 协议层自实现 RSA2 签名/验签（`alipay.trade.page.pay`），待签名串剔除 `sign`/`sign_type`/空值；金额按整数分严格解析，拒收 `1.234`、`1e3` 与负数。
+- 离线授权文件：Ed25519 签名，payload 只含订单号、商品、额度、到期时间，不含任何账本数据；本机用公钥离线校验，断网可用。
+- 演示收银台 `/pay-demo`（单文件 HTML，无外部依赖），完整跑通 下单 → 支付 → 权益到账 → 核销 → 下载授权。
+- `docs/pay.md`（接入说明与边界）与 `docs/payathon.md`（PAYATHON 2026 参赛材料）。
+
+### 安全
+
+- 回调校验四道闸：RSA2 验签 → `app_id` 核对 → 事务内金额核对 → 幂等键（订单号 / 回调 `dedup_key` / 核销 `idem_key` 三处唯一）。
+- 模拟支付 `POST /api/pay/mock/{no}/confirm` 只在 `MONEYHELPER_PAY_PROVIDER=mock` 下存在，其余环境返回 403，避免线上"免费领权益"。
+- 商户私钥只从环境变量或文件读取，不写入 `settings`，不随偏好备份外流。
+- `POST /api/pay/orders/{no}/refund` 只标记本地台账并收回权益，响应明确提示资金退款需在商家后台操作，不假装已退款。
+
 ## [4.27.2] - 2026-11-25（更新入口打磨）
 
 ### 修正

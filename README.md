@@ -120,6 +120,29 @@ Prebuilt installers and single-file binaries are attached to [Releases](https://
 
 ---
 
+## Monetization (Vibe Pay)
+
+> This fork adds **Vibe Pay app monetization** on top of
+> [badhope/moneyhelper](https://github.com/badhope/moneyhelper) (MIT). It sells licenses, not data.
+
+```bash
+export MONEYHELPER_PAY_PROVIDER=mock   # offline demo mode
+scripts/dev.sh --prod                  # → http://localhost:8788/pay-demo
+```
+
+The promise of this app is "the ledger never leaves your machine"; online payment inevitably
+does. So the two are split: **cloud signs a license file, the ledger stays put.** The license
+carries only order id, product, quota and expiry — no bookkeeping data — and is Ed25519-signed
+so it can be verified **offline** with a shipped public key.
+
+Four gates protect the money path: RSA2 signature (`sign`/`sign_type` excluded from the
+canonical string), `app_id` match, amount check inside the transaction, and unique keys on
+order / notify / consumption. Replaying a callback eight times still grants one entitlement.
+
+Full API and boundaries: [docs/pay.md](docs/pay.md) · submission notes: [docs/payathon.md](docs/payathon.md).
+
+---
+
 ## Remote control from your phone
 
 Open **Remote control** from the phone icon in the top bar and generate a one-time link plus QR code. Scanning it opens the same app, not a cut-down chat page: conversations, files, previews, the browser rail, finance pages and settings all work. The phone is only a control surface; data and execution stay on the desktop.

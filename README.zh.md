@@ -2,6 +2,12 @@
 
 自托管的财务软件，把账替你记完。你写一句话，它记账、对银行流水、月末结账，最后给出的数字来自代码，不是来自语言模型。
 
+> **这是 [badhope/moneyhelper](https://github.com/badhope/moneyhelper) 的 fork**，在 4.28.0 里加入了
+> **Vibe Pay 收款接入**（PAYATHON 2026 参赛作品）。上游代码版权归原作者（MIT）；
+> 本 fork 只新增 `backend/app/pay/`、`backend/app/db/pay.py`、`backend/app/db/schema_pay.py`、
+> `backend/app/routes/pay.py`、`backend/tests/test_pay.py` 与相关文档，不改账本逻辑。
+> 接入说明见 [docs/pay.md](docs/pay.md)，参赛材料见 [docs/payathon.md](docs/payathon.md)。
+
 [English](README.md) · [简体中文](README.zh.md) · [文档](docs/index.md) · [命令行](docs/cli.md) · [部署](docs/DEPLOY.md)
 
 [![CI](https://github.com/badhope/moneyhelper/actions/workflows/ci.yml/badge.svg)](https://github.com/badhope/moneyhelper/actions/workflows/ci.yml)
@@ -117,6 +123,32 @@ moneyhelper add "午餐 45 打车 28"
 ```
 
 安装包与单文件可执行程序见 [Releases](https://github.com/badhope/moneyhelper/releases)。数据存在本地 SQLite 文件里：不要账号、不上报、不走云端往返。
+
+---
+
+## 收款与变现（Vibe Pay）
+
+这个 fork 把「AI 应用收款」接进了账本系统：**卖授权，不卖数据**。
+
+```bash
+export MONEYHELPER_PAY_PROVIDER=mock     # 演示模式，不触网
+scripts/dev.sh --prod                    # → http://localhost:8788
+open http://localhost:8788/pay-demo      # 本地收银台
+```
+
+页面上点「购买」→「模拟支付成功」→ 权益到账 →「下载离线授权」→ 连点两次「核销」，
+可以看到：次数从 0 变 20、核销变 19、第二次点不再扣（幂等）。
+
+它解决的是一个正面冲突：本项目的承诺是"账本不出本机"，而在线收款必然联网。做法是把
+两件事切开——**云端只签发授权文件，账本一字不上传**；授权文件用 Ed25519 签名，
+本机拿公钥离线校验，断网也能启动。
+
+支撑这套说法的四道校验：RSA2 验签（`sign`/`sign_type` 不参与待签名串）、回调 `app_id`
+核对、事务内金额核对、订单/回调/核销三处唯一键。伪造请求、串商户回调、金额不符、
+回调重放 8 次，都只会留下审计记录，不会多发一份权益。
+
+接入真实商户只需四个环境变量（`APP_ID`、私钥路径、支付宝公钥路径、`notify_url`），
+完整接口与边界见 [docs/pay.md](docs/pay.md)。
 
 ---
 
