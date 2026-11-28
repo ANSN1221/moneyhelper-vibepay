@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Command } from "cmdk";
 import {
-  BarChart3, Bot, CandlestickChart, CreditCard, FileText, Languages, LayoutDashboard, MessageCircle, MessageSquare, Moon, ShoppingBag, Users,
+  BarChart3, Bot, CandlestickChart, CreditCard, FileText, Languages, LayoutDashboard, MessageCircle, MessageSquare, Moon, Receipt, ShoppingBag, Users,
   Settings, SunMoon, Target, Undo2, Wallet,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
@@ -153,6 +153,10 @@ export function CommandPalette({
               <Command.Item onSelect={() => run(() => onNavigateFeature("ecommerce"))} className="cmd-item">
                 <ShoppingBag className="w-4 h-4" />
                 <span>{t("cmd.goEcommerce")}</span>
+              </Command.Item>
+              <Command.Item onSelect={() => run(() => onNavigateFeature("pay"))} className="cmd-item">
+                <Receipt className="w-4 h-4" />
+                <span>{t("cmd.goPay")}</span>
               </Command.Item>
               <Command.Item onSelect={() => run(() => onNavigateFeature("paper"))} className="cmd-item">
                 <Users className="w-4 h-4" />

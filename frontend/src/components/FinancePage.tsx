@@ -41,6 +41,9 @@ const AutopilotBody = lazy(() =>
 const EcommerceBody = lazy(() =>
   import("@/components/EcommercePage").then((m) => ({ default: m.EcommercePage })),
 );
+const PayBody = lazy(() =>
+  import("@/components/PayPage").then((m) => ({ default: m.PayPage })),
+);
 
 export type { DataKind } from "@/lib/views";
 
@@ -82,6 +85,7 @@ export function FinancePage({
           >
             {kind === "autopilot" && <AutopilotBody onGo={onKindChange} />}
             {kind === "ecommerce" && <EcommerceBody onGo={onKindChange} />}
+            {kind === "pay" && <PayBody />}
             {kind === "overview" && (
               <Dashboard
                 // 空态三个主按钮必须有真实去处：此前 FinancePage 没传这几个

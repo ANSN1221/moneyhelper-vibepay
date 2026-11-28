@@ -16,6 +16,7 @@ import { en_plan } from "./en/plan";
 import { en_external } from "./en/external";
 import { en_autopilot } from "./en/autopilot";
 import { en_ecommerce } from "./en/autopilot";
+import { en_pay } from "./en/pay";
 
 export const en: Record<string, string> = {
   ...en_entry,
@@ -31,4 +32,5 @@ export const en: Record<string, string> = {
   ...en_external,
   ...en_autopilot,
   ...en_ecommerce,
+  ...en_pay,
 };

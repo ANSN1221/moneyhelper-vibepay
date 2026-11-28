@@ -16,6 +16,7 @@ import { zh_plan } from "./zh/plan";
 import { zh_external } from "./zh/external";
 import { zh_autopilot } from "./zh/autopilot";
 import { zh_ecommerce } from "./zh/autopilot";
+import { zh_pay } from "./zh/pay";
 
 export const zh: Record<string, string> = {
   ...zh_entry,
@@ -31,4 +32,5 @@ export const zh: Record<string, string> = {
   ...zh_external,
   ...zh_autopilot,
   ...zh_ecommerce,
+  ...zh_pay,
 };

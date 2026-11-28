@@ -12,6 +12,7 @@ import {
   LayoutGrid,
   NotebookPen,
   Plug,
+  Receipt,
   ShoppingBag,
   TrendingUp,
   Users,
@@ -74,6 +75,7 @@ export const NAV_GROUPS: NavGroup<DataKind>[] = [
     items: [
       { key: "expenses", labelKey: "nav.billsWorkspace", icon: ClipboardList },
       { key: "ecommerce", labelKey: "nav.ecommerce", icon: ShoppingBag },
+      { key: "pay", labelKey: "nav.pay", icon: Receipt },
       { key: "longtask", labelKey: "nav.longtask", icon: FileText },
     ],
   },

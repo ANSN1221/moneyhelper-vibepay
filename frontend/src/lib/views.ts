@@ -34,6 +34,7 @@ export const DATA_KINDS = [
   "procurement",
   "longtask",
   "ecommerce",
+  "pay",
   "bank",
 ] as const;
 
